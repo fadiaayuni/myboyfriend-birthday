@@ -1,0 +1,1268 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #A6C8FF;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Halaman 1 - Kartu Nama */
+.section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+}
+
+.card-container {
+    position: relative;
+    width: 300px;
+    height: 400px;
+    perspective: 1000px;
+    margin-bottom: 50px;
+}
+
+.birthday-card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s;
+    cursor: pointer;
+}
+
+.birthday-card:hover {
+    transform: rotateY(10deg) rotateX(5deg);
+}
+
+.card-front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    background: linear-gradient(135deg, #4A90E2, #7BB3F0);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(74,144,226,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    border: 3px solid rgba(255,255,255,0.3);
+}
+
+.profile-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 5px solid white;
+    object-fit: cover;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.card-title {
+    font-family: 'Brush Script MT', cursive;
+    color: #FFFFFF;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.card-subtitle {
+    color: #FFFFFF;
+    font-size: 1.2rem;
+    font-weight: 300;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Sticker Animations */
+.sticker {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    opacity: 0;
+    transition: all 0.8s ease;
+    z-index: 10;
+}
+
+.sticker.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.sticker1 { top: 10%; left: 10%; animation: float 3s ease-in-out infinite; }
+.sticker2 { top: 20%; right: 15%; animation: float 3s ease-in-out infinite 0.5s; }
+.sticker3 { bottom: 30%; left: 5%; animation: float 3s ease-in-out infinite 1s; }
+.sticker4 { bottom: 20%; right: 10%; animation: float 3s ease-in-out infinite 1.5s; }
+.sticker5 { top: 50%; left: 5%; animation: float 3s ease-in-out infinite 2s; }
+.sticker6 { top: 60%; right: 5%; animation: float 3s ease-in-out infinite 2.5s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* Scrolling Text */
+.scroll-text {
+    font-family: 'Fredoka One', cursive;
+    color: #2C3E50;
+    font-size: 3rem;
+    white-space: nowrap;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+}
+
+.scroll-text span {
+    animation: scroll-left 20s linear infinite;
+    display: inline-block;
+}
+
+@keyframes scroll-left {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Halaman 2 - Amplop */
+.envelope-container {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    cursor: pointer;
+    margin: 50px 0;
+}
+
+/* Background Decorations - Maskulin Style */
+.bg-decoration {
+    position: absolute;
+    font-size: 2.5rem;
+    opacity: 0.15;
+    animation: float 4s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+}
+
+.bg-dec1 { 
+    top: 15%; 
+    left: 10%; 
+    animation-delay: 0s;
+    font-size: 3rem;
+}
+.bg-dec2 { 
+    top: 25%; 
+    right: 15%; 
+    animation-delay: 0.5s;
+    font-size: 2.8rem;
+}
+.bg-dec3 { 
+    top: 45%; 
+    left: 5%; 
+    animation-delay: 1s;
+    font-size: 2.2rem;
+}
+.bg-dec4 { 
+    top: 35%; 
+    right: 8%; 
+    animation-delay: 1.5s;
+    font-size: 2.5rem;
+}
+.bg-dec5 { 
+    bottom: 30%; 
+    left: 12%; 
+    animation-delay: 2s;
+    font-size: 2.8rem;
+}
+.bg-dec6 { 
+    bottom: 25%; 
+    right: 10%; 
+    animation-delay: 2.5s;
+    font-size: 2.2rem;
+}
+.bg-dec7 { 
+    bottom: 15%; 
+    left: 20%; 
+    animation-delay: 3s;
+    font-size: 2.5rem;
+}
+.bg-dec8 { 
+    top: 60%; 
+    right: 25%; 
+    animation-delay: 3.5s;
+    font-size: 2.8rem;
+}
+.bg-dec9 { 
+    top: 70%; 
+    left: 30%; 
+    animation-delay: 4s;
+    font-size: 2.2rem;
+}
+.bg-dec10 { 
+    top: 80%; 
+    right: 5%; 
+    animation-delay: 4.5s;
+    font-size: 2.5rem;
+}
+
+/* Hover effects untuk dekorasi */
+.bg-decoration:hover {
+    opacity: 0.3;
+    transform: scale(1.2) rotate(10deg);
+    transition: all 0.3s ease;
+}
+
+.envelope {
+    width: 100%;
+    height: 100%;
+    background: #1e3a8a;
+    border-radius: 10px;
+    position: relative;
+    transition: transform 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+}
+
+.envelope::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: #2563eb;
+    border-radius: 10px 10px 0 0;
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+}
+
+.envelope::after {
+    content: '💌';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+}
+
+.greeting-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: linear-gradient(135deg, #FFF8F8, #FFF0F0);
+    padding: 50px 40px;
+    border-radius: 15px;
+    box-shadow: 
+        0 25px 50px rgba(0,0,0,0.15),
+        0 0 0 1px rgba(255,255,255,0.8),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+    text-align: left;
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 100;
+    max-width: 450px;
+    width: 90%;
+    border: 2px solid rgba(255,192,203,0.3);
+}
+
+.greeting-card.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.card-header {
+    font-family: 'Brush Script MT', cursive;
+    color: #E91E63;
+    font-size: 2.2rem;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(233,30,99,0.2);
+}
+
+.card-content {
+    margin-bottom: 25px;
+}
+
+.card-content p {
+    font-family: 'Georgia', serif;
+    color: #E91E63;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin: 8px 0;
+    text-align: justify;
+    font-weight: 400;
+}
+
+.card-footer {
+    font-family: 'Brush Script MT', cursive;
+    color: #E91E63;
+    font-size: 1.4rem;
+    text-align: right;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+
+
+
+
+
+
+.ribbon-horizontal {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 15px; /* Lebar pita */
+    background: linear-gradient(90deg, #FF0000 0%, #CC0000 50%, #FF0000 100%); /* Merah glossy */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Bayangan pita */
+    z-index: 1;
+}
+
+.ribbon-bow {
+    position: absolute;
+    top: -10px; /* Posisikan bow di atas tutup */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px; /* Ukuran bow */
+    height: 40px; /* Ukuran bow */
+    z-index: 2;
+}
+
+.bow-left, .bow-right {
+    position: absolute;
+    width: 25px; /* Ukuran loop */
+    height: 25px; /* Ukuran loop */
+    background: linear-gradient(135deg, #FF0000, #CC0000); /* Merah glossy */
+    border-radius: 50%;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.2); /* Bayangan loop */
+}
+
+.bow-left {
+    left: 0;
+    transform: rotate(-20deg); /* Rotasi loop */
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.bow-right {
+    right: 0;
+    transform: rotate(20deg); /* Rotasi loop */
+    border-top-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.bow-center {
+    position: absolute;
+    width: 12px; /* Ukuran center */
+    height: 12px; /* Ukuran center */
+    background: #FF0000;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.3); /* Bayangan center */
+}
+
+.bow-tail-left, .bow-tail-right {
+    position: absolute;
+    width: 15px; /* Ukuran tail */
+    height: 30px; /* Ukuran tail */
+    background: linear-gradient(180deg, #FF0000, #CC0000); /* Merah glossy */
+    top: 30px; /* Posisikan di bawah bow */
+    border-radius: 0 0 8px 8px; /* Bentuk tail */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2); /* Bayangan tail */
+}
+
+.bow-tail-left {
+    left: 10px;
+    transform: rotate(-5deg); /* Rotasi tail */
+}
+
+.bow-tail-right {
+    right: 10px;
+    transform: rotate(5deg); /* Rotasi tail */
+}
+
+.click-instruction {
+    text-align: center;
+    margin-top: 20px;
+    font-family: 'Poppins', sans-serif;
+    color: #2C3E50;
+    font-size: 1.2rem;
+    font-weight: 600;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes sparkleAnim {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.5) rotate(180deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes bubbleBounce {
+    0% {
+        transform: scale(0) rotate(-5deg);
+    }
+    50% {
+        transform: scale(1.2) rotate(2deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* Bubble Chat Messages */
+.bubble-chat-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.bubble-chat-container.show {
+    opacity: 1;
+}
+
+.chat-bubble {
+    position: absolute;
+    background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+    border-radius: 20px;
+    padding: 15px 20px;
+    max-width: 250px;
+    box-shadow: 
+        0 6px 20px rgba(33,150,243,0.3),
+        0 3px 10px rgba(0,0,0,0.1);
+    opacity: 0;
+    transform: scale(0) translateY(50px);
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+    border: 2px solid rgba(33,150,243,0.2);
+}
+
+.chat-bubble.show {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.chat-bubble p {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    color: #2C3E50;
+    font-size: 1rem;
+    line-height: 1.4;
+    font-weight: 500;
+    text-align: center;
+}
+
+.chat-bubble::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid #E3F2FD;
+}
+
+/* Bubble positions - muncul ke atas dari kotak */
+.bubble1 { 
+    top: -80px; 
+    left: 50%; 
+    transform: translateX(-50%) scale(0) translateY(50px);
+}
+.bubble2 { 
+    top: -120px; 
+    left: 30%; 
+    transform: translateX(-50%) scale(0) translateY(50px);
+}
+.bubble3 { 
+    top: -100px; 
+    right: 30%; 
+    transform: translateX(50%) scale(0) translateY(50px);
+}
+
+.chat-bubble.show {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+
+
+
+
+
+
+.ribbon-bow {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 40px;
+    z-index: 15;
+}
+
+.bow-left, .bow-right {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: linear-gradient(135deg, #FF0000, #CC0000);
+    border-radius: 50%;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.bow-left {
+    left: 0;
+    transform: rotate(-20deg);
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.bow-right {
+    right: 0;
+    transform: rotate(20deg);
+    border-top-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.bow-center {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #FF0000;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.bow-tail-left, .bow-tail-right {
+    position: absolute;
+    width: 15px;
+    height: 30px;
+    background: linear-gradient(180deg, #FF0000, #CC0000);
+    top: 30px;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.bow-tail-left {
+    left: 10px;
+    transform: rotate(-5deg);
+}
+
+.bow-tail-right {
+    right: 10px;
+    transform: rotate(5deg);
+}
+
+/* Animasi ketika buku dibuka */
+.open-book.open .page-left {
+    transform: rotateY(-90deg);
+}
+
+.open-book.open .page-right {
+    transform: rotateY(90deg);
+}
+
+.open-book.open .book-cover {
+    transform: translateZ(-10px);
+    transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+
+
+/* Halaman 5 - Tulisan Elegan */
+.elegant-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #2C3E50;
+    text-align: center;
+    line-height: 1.4;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    animation: elegant-fade 2s ease-in-out;
+}
+
+@keyframes elegant-fade {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Halaman 6 - Tumpukan Foto */
+.photo-stack-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    perspective: 1000px;
+}
+
+.photo-stack {
+    position: relative;
+    width: 200px;
+    height: 250px;
+    transform-style: preserve-3d;
+}
+
+.stack-item {
+    position: absolute;
+    width: 150px;
+    height: 120px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    padding: 8px;
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.stack-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.stack-item:hover {
+    transform: scale(1.1) translateZ(20px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+/* Posisi awal - semua foto bertumpuk */
+.stack-item-1 { transform: translateZ(0px) rotate(-2deg); }
+.stack-item-2 { transform: translateZ(-10px) rotate(1deg); }
+.stack-item-3 { transform: translateZ(-20px) rotate(-1deg); }
+.stack-item-4 { transform: translateZ(-30px) rotate(2deg); }
+.stack-item-5 { transform: translateZ(-40px) rotate(-2deg); }
+.stack-item-6 { transform: translateZ(-50px) rotate(1deg); }
+.stack-item-7 { transform: translateZ(-60px) rotate(-1deg); }
+.stack-item-8 { transform: translateZ(-70px) rotate(2deg); }
+
+/* Animasi bergerak ke belakang */
+.photo-stack.animate .stack-item-1 {
+    animation: moveBack1 3s ease-in-out infinite;
+}
+
+.photo-stack.animate .stack-item-2 {
+    animation: moveBack2 3s ease-in-out infinite 0.5s;
+}
+
+.photo-stack.animate .stack-item-3 {
+    animation: moveBack3 3s ease-in-out infinite 1s;
+}
+
+.photo-stack.animate .stack-item-4 {
+    animation: moveBack4 3s ease-in-out infinite 1.5s;
+}
+
+.photo-stack.animate .stack-item-5 {
+    animation: moveBack5 3s ease-in-out infinite 2s;
+}
+
+.photo-stack.animate .stack-item-6 {
+    animation: moveBack6 3s ease-in-out infinite 2.5s;
+}
+
+.photo-stack.animate .stack-item-7 {
+    animation: moveBack7 3s ease-in-out infinite 3s;
+}
+
+.photo-stack.animate .stack-item-8 {
+    animation: moveBack8 3s ease-in-out infinite 3.5s;
+}
+
+@keyframes moveBack1 {
+    0%, 100% { transform: translateZ(0px) rotate(-2deg); }
+    50% { transform: translateZ(-100px) rotate(-2deg); }
+}
+
+@keyframes moveBack2 {
+    0%, 100% { transform: translateZ(-10px) rotate(1deg); }
+    50% { transform: translateZ(-110px) rotate(1deg); }
+}
+
+@keyframes moveBack3 {
+    0%, 100% { transform: translateZ(-20px) rotate(-1deg); }
+    50% { transform: translateZ(-120px) rotate(-1deg); }
+}
+
+@keyframes moveBack4 {
+    0%, 100% { transform: translateZ(-30px) rotate(2deg); }
+    50% { transform: translateZ(-130px) rotate(2deg); }
+}
+
+@keyframes moveBack5 {
+    0%, 100% { transform: translateZ(-40px) rotate(-2deg); }
+    50% { transform: translateZ(-140px) rotate(-2deg); }
+}
+
+@keyframes moveBack6 {
+    0%, 100% { transform: translateZ(-50px) rotate(1deg); }
+    50% { transform: translateZ(-150px) rotate(1deg); }
+}
+
+@keyframes moveBack7 {
+    0%, 100% { transform: translateZ(-60px) rotate(-1deg); }
+    50% { transform: translateZ(-160px) rotate(-1deg); }
+}
+
+@keyframes moveBack8 {
+    0%, 100% { transform: translateZ(-70px) rotate(2deg); }
+    50% { transform: translateZ(-170px) rotate(2deg); }
+}
+
+/* Halaman 7 - Teks dan Foto */
+.content-section {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.content-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.content-photo {
+    width: 300px;
+    height: 300px;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    margin: 20px 0;
+}
+
+.decoration {
+    position: absolute;
+    font-size: 2rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.dec1 { top: 10%; left: 10%; animation-delay: 0s; }
+.dec2 { top: 20%; right: 15%; animation-delay: 0.5s; }
+.dec3 { bottom: 30%; left: 5%; animation-delay: 1s; }
+.dec4 { bottom: 20%; right: 10%; animation-delay: 1.5s; }
+
+/* Halaman 8 - Foto Polaroid Estetik */
+.polaroid-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 70vh;
+    align-items: center;
+}
+
+.polaroid-frame {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transform: rotate(-3deg);
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.polaroid-frame:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.polaroid-frame:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.polaroid-frame:nth-child(even):hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.polaroid-frame img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.polaroid-caption {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.2rem;
+    color: #333;
+    text-align: center;
+}
+
+/* Halaman 9 - Foto Tunggal */
+/* Dekorasi Background Berkilau */
+.sparkle-decoration {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 1;
+    animation: sparkleFloat 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+}
+
+.sparkle1 { top: 10%; left: 15%; animation-delay: 0s; }
+.sparkle2 { top: 20%; right: 20%; animation-delay: 0.5s; }
+.sparkle3 { top: 35%; left: 10%; animation-delay: 1s; }
+.sparkle4 { top: 45%; right: 15%; animation-delay: 1.5s; }
+.sparkle5 { top: 60%; left: 20%; animation-delay: 2s; }
+.sparkle6 { top: 70%; right: 10%; animation-delay: 2.5s; }
+.sparkle7 { top: 80%; left: 25%; animation-delay: 3s; }
+.sparkle8 { top: 15%; left: 60%; animation-delay: 3.5s; }
+.sparkle9 { top: 25%; right: 60%; animation-delay: 4s; }
+.sparkle10 { top: 40%; left: 70%; animation-delay: 4.5s; }
+.sparkle11 { top: 55%; right: 70%; animation-delay: 5s; }
+.sparkle12 { top: 75%; left: 80%; animation-delay: 5.5s; }
+
+@keyframes sparkleFloat {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg) scale(1);
+        opacity: 0.7;
+    }
+    25% { 
+        transform: translateY(-20px) rotate(90deg) scale(1.2);
+        opacity: 1;
+    }
+    50% { 
+        transform: translateY(-10px) rotate(180deg) scale(0.8);
+        opacity: 0.5;
+    }
+    75% { 
+        transform: translateY(-30px) rotate(270deg) scale(1.1);
+        opacity: 0.9;
+    }
+}
+
+.sparkle-decoration:hover {
+    animation-play-state: paused;
+    transform: scale(1.5);
+    opacity: 1;
+}
+
+.single-photo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.single-photo-frame {
+    position: relative;
+    max-width: 600px;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    transition: transform 0.5s ease;
+}
+
+.single-photo-frame:hover {
+    transform: scale(1.02);
+}
+
+.single-photo {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    color: white;
+    padding: 40px 30px 30px;
+    text-align: center;
+}
+
+.photo-title {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 2.5rem;
+    margin: 0 0 10px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.photo-description {
+    font-family: 'Georgia', serif;
+    font-size: 1.2rem;
+    margin: 0;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+/* Halaman 10 - Enjoy Your Birthday */
+.final-section {
+    text-align: center;
+    padding: 80px 20px;
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.final-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3.5rem;
+    color: #4977CD;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-20px); }
+    60% { transform: translateY(-10px); }
+}
+
+.final-photo {
+    width: 250px;
+    height: 250px;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    margin: 30px 0;
+    transition: transform 0.3s ease;
+}
+
+.final-photo:hover {
+    transform: scale(1.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    /* Halaman 1 - Kartu Nama */
+    .card-container {
+        width: 280px;
+        height: 380px;
+    }
+    
+    .card-title {
+        font-size: 1.8rem;
+    }
+    
+    .card-subtitle {
+        font-size: 1rem;
+    }
+    
+    .profile-photo {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .scroll-text {
+        font-size: 1.5rem;
+    }
+    
+    /* Halaman 2 - Amplop */
+    .envelope-container {
+        transform: scale(0.8);
+    }
+    
+    .greeting-card {
+        max-width: 280px;
+        padding: 20px;
+    }
+    
+    .card-header {
+        font-size: 1.8rem;
+    }
+    
+    .card-content p {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+    
+    /* Halaman 5 - Tulisan Elegan */
+    .elegant-text {
+        font-size: 1.3rem;
+        padding: 20px;
+        line-height: 1.4;
+    }
+    
+    /* Halaman 6 - Tumpukan Foto */
+    .photo-stack-container {
+        padding: 20px 10px;
+    }
+    
+    .stack-item img {
+        width: 100px;
+        height: 80px;
+    }
+    
+    /* Halaman 7 - Teks dan Foto */
+    .content-section {
+        padding: 30px 20px;
+    }
+    
+    .content-text {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+    
+    .content-photo {
+        width: 200px;
+        height: 200px;
+    }
+    
+    /* Halaman 8 - Foto Polaroid */
+    .polaroid-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        padding: 20px;
+    }
+    
+    .polaroid-frame img {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .polaroid-caption {
+        font-size: 1rem;
+    }
+    
+    /* Halaman 9 - Foto Tunggal */
+    .single-photo-frame {
+        max-width: 90%;
+    }
+    
+    .single-photo {
+        height: 300px;
+    }
+    
+    .photo-title {
+        font-size: 1.8rem;
+    }
+    
+    .photo-description {
+        font-size: 1rem;
+    }
+    
+    /* Halaman 10 - Final */
+    .final-title {
+        font-size: 2.2rem;
+    }
+    
+    .final-photo {
+        width: 200px;
+        height: 200px;
+    }
+    
+    /* Dekorasi */
+    .bg-decoration {
+        font-size: 1.5rem;
+    }
+    
+    .sparkle-decoration {
+        font-size: 1.5rem;
+    }
+    
+    /* Music Button */
+    .music-btn {
+        width: 45px !important;
+        height: 45px !important;
+        font-size: 1.2rem !important;
+        top: 15px !important;
+        right: 15px !important;
+    }
+}
+
+/* Extra Small Devices */
+@media (max-width: 480px) {
+    .card-container {
+        width: 250px;
+        height: 340px;
+    }
+    
+    .card-title {
+        font-size: 1.5rem;
+    }
+    
+    .elegant-text {
+        font-size: 1.1rem;
+        padding: 15px;
+    }
+    
+    .polaroid-gallery {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .polaroid-frame img {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .single-photo {
+        height: 250px;
+    }
+    
+    .photo-title {
+        font-size: 1.5rem;
+    }
+    
+    .final-title {
+        font-size: 1.8rem;
+    }
+    
+    .final-photo {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .content-photo {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .stack-item img {
+        width: 80px;
+        height: 60px;
+    }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+    .birthday-card:hover,
+    .envelope:hover,
+    .polaroid-frame:hover,
+    .single-photo-frame:hover,
+    .final-photo:hover {
+        transform: none;
+    }
+    
+    .music-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    
+    .envelope-container {
+        cursor: pointer;
+    }
+    
+    .polaroid-frame {
+        cursor: pointer;
+    }
+}
+
+/* Flexible Scroll Improvements */
+.section {
+    min-height: auto;
+    padding: 40px 20px;
+}
+
+.section:first-child {
+    min-height: 100vh;
+}
+
+.card-container,
+.envelope-container,
+.photo-stack-container,
+.content-section,
+.polaroid-gallery,
+.single-photo-container,
+.final-section {
+    min-height: 70vh;
+    padding: 40px 20px;
+}
+
+.elegant-text {
+    padding: 60px 20px;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Animasi Loading */
+.loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #A6C8FF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.5s ease;
+}
+
+.loading.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #4977CD;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
